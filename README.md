@@ -2,7 +2,7 @@
 
 Le liste di fine anno di 39 testate, incrociate in una classifica che si ricalcola spostando quattro fader: main, alternativa, ricerca, stampa italiana. In più una classifica dei soli dischi italiani, da 8 liste dedicate, e le uscite in arrivo.
 
-**Sito:** https://tongatron.github.io/albums2026/
+**Sito:** https://tongatron.org/albums2026/
 
 Pagina statica, senza dipendenze da installare. Copertine e anteprime arrivano da Apple quando si apre la scheda di un disco.
 
