@@ -1,0 +1,340 @@
+{
+ "_come_aggiungere": "Copia un blocco e cambia i campi. data: AAAA-MM-GG, oppure AAAA-MM o AAAA se il giorno non si sa. stato: confermato | annunciato | voce.",
+ "aggiornato": "2026-12-28",
+ "calendari": [
+  {
+   "nome": "Drowned in Sound",
+   "url": "https://www.drownedinsound.org/upcoming-album-releases/"
+  },
+  {
+   "nome": "Rockambula",
+   "url": "https://www.rockambula.com/dischi-in-uscita/"
+  }
+ ],
+ "uscite": [
+  {
+   "data": "2027-01-08",
+   "artista": "Hot Chip",
+   "titolo": "A Long Way From Kansas",
+   "etichetta": "Domino",
+   "genere": "indietronica, synthpop",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-01-08",
+   "artista": "Mogwai",
+   "titolo": "Happy Tears",
+   "etichetta": "Rock Action",
+   "genere": "post-rock, experimental rock",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-01-15",
+   "artista": "Lambrini Girls",
+   "titolo": "No Refunds",
+   "etichetta": "City Slang",
+   "genere": "garage punk, noise punk",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-01-15",
+   "artista": "Madra Salach",
+   "titolo": "Gorta",
+   "etichetta": "Island",
+   "genere": "avant-folk, progressive folk",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-01-15",
+   "artista": "This Is the Kit",
+   "titolo": "Ghost Coat",
+   "etichetta": "Memphis Industries",
+   "genere": "alternative folk, cantautorato",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-01-22",
+   "artista": "Helena Deland",
+   "titolo": "Eternity Shrugs",
+   "etichetta": "Chivi Chivi",
+   "genere": "indie folk, art pop",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-01-22",
+   "artista": "Knifeplay",
+   "titolo": "What Is Truth",
+   "etichetta": "Double Double Whammy",
+   "genere": "shoegaze, slowcore",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-01-22",
+   "artista": "The Flaming Lips",
+   "titolo": "The Teardrop Throbs",
+   "etichetta": "Third Man",
+   "genere": "neo-psychedelia, psychedelic pop",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-01-29",
+   "artista": "Bicep",
+   "titolo": "Slug",
+   "etichetta": "Ninja Tune",
+   "genere": "deep house, future garage",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-01-29",
+   "artista": "Blue Bendy",
+   "titolo": "One Day This Will All Be Lore",
+   "etichetta": "Practise",
+   "genere": "art rock, experimental rock",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-01-29",
+   "artista": "Mandrake Handshake",
+   "titolo": "Laputa",
+   "etichetta": "Tip Top",
+   "genere": "neo-psychedelia, krautrock",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-01-29",
+   "artista": "Mythless",
+   "titolo": "Hex",
+   "etichetta": "Joyful Noise",
+   "genere": "experimental rock, alternative rock",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-01-29",
+   "artista": "Vapour Theories",
+   "titolo": "Disciples Of Mary Jane",
+   "etichetta": "Fire",
+   "genere": "psychedelic rock, experimental rock",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-02-05",
+   "artista": "A Hawk and a Hacksaw",
+   "titolo": "Volume 8",
+   "etichetta": "Rocket",
+   "genere": "psychedelic folk, experimental rock",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-02-12",
+   "artista": "Julien Baker",
+   "titolo": "This World or the Next",
+   "etichetta": "Matador",
+   "genere": "cantautorato, indie folk",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-02-12",
+   "artista": "Junior Boys",
+   "titolo": "The Gore",
+   "etichetta": "City Slang",
+   "genere": "electropop, synthpop",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-02-12",
+   "artista": "Tusks",
+   "titolo": "Do I See You There?",
+   "etichetta": "One Little Independent",
+   "genere": "downtempo, elettronica",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-02-12",
+   "artista": "USA Nails",
+   "titolo": "Routine Flesh",
+   "etichetta": "One Little Independent, SKiN GRAFT",
+   "genere": "noise rock, post-hardcore",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-02-19",
+   "artista": "Everything But the Girl",
+   "titolo": "Blue Reservoir",
+   "etichetta": "Buzzin’ Fly",
+   "genere": "sophisti-pop, downtempo",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-02-19",
+   "artista": "Marika Hackman",
+   "titolo": "False Dogs",
+   "etichetta": "Chrysalis",
+   "genere": "cantautorato, alternative folk",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-02-19",
+   "artista": "Miki Berenyi Trio",
+   "titolo": "Spoil the Busy Flames",
+   "etichetta": "Bella Union",
+   "genere": "dream pop, shoegaze",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-02-26",
+   "artista": "Ryley Walker",
+   "titolo": "Darkening the Glass",
+   "etichetta": "AD 93",
+   "genere": "alternative rock, experimental rock",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-02-26",
+   "artista": "Sam Amidon",
+   "titolo": "Willing Brother Knowing",
+   "etichetta": "River Lea",
+   "genere": "folk, cantautorato",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-03-05",
+   "artista": "Liars",
+   "titolo": "A Ban on Plastic Bag Bans",
+   "etichetta": "Mute",
+   "genere": "experimental rock, post-industrial",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-03-12",
+   "artista": "Tindersticks",
+   "titolo": "Dog Roses",
+   "etichetta": "City Slang",
+   "genere": "chamber pop, art pop",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-03-19",
+   "artista": "Baby Berserk",
+   "titolo": "Psycho Dance Sleaze",
+   "etichetta": "Les Disques Bongo Joe, Mothland",
+   "genere": "electroclash, post-punk",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  },
+  {
+   "data": "2027-03-19",
+   "artista": "Lanterns on the Lake",
+   "titolo": "There's a Bird in My Ribcage",
+   "etichetta": "Dust & Matter",
+   "genere": "indie rock, dream pop",
+   "stato": "confermato",
+   "fonti": [
+    "Drowned in Sound",
+    "Rockambula"
+   ]
+  }
+ ]
+}

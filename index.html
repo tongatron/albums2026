@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I dischi del 2026</title>
+<meta name="description" content="Le classifiche di fine 2026 di stampa main, alternativa, di ricerca e italiana, incrociate. Sposta i fader e la classifica si ricalcola.">
+<meta property="og:title" content="I dischi del 2026">
+<meta property="og:description" content="Le liste di fine anno incrociate: main, alternativa, ricerca, stampa italiana. Il peso lo decidi tu.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='49' fill='%23141617'/%3E%3Cg fill='none' stroke-width='5'%3E%3Ccircle cx='50' cy='50' r='42' stroke='%23ee5f38'/%3E%3Ccircle cx='50' cy='50' r='34' stroke='%236288f2'/%3E%3Ccircle cx='50' cy='50' r='26' stroke='%2312a07a'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='14' fill='%23eceeea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header class="top">
+  <a class="brand" href="#/classifica">Dischi 2026</a>
+  <nav aria-label="Sezioni">
+    <a href="#/classifica">Classifica</a>
+    <a href="#/mappa">Mappa</a>
+    <a href="#/italia">Italia</a>
+    <a href="#/fonti">Fonti</a>
+    <a href="#/arrivo">In arrivo</a>
+    <a href="#/metodo">Metodo</a>
+  </nav>
+  <button id="tema" class="quiet" type="button" aria-label="Cambia tema chiaro o scuro">Tema</button>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="v-classifica" class="view" hidden>
+    <div class="desk">
+      <div class="lista">
+        <div class="head">
+          <h1>I dischi del 2026</h1>
+          <p id="intro" class="lead"></p>
+        </div>
+        <div class="tools">
+          <div class="cuts" role="group" aria-label="Taglio della classifica" id="tagli"></div>
+          <label class="search"><span class="vh">Cerca artista o disco</span><input id="cerca" type="search" placeholder="Cerca artista o disco" autocomplete="off"></label>
+        </div>
+        <p id="taglio-nota" class="note" aria-live="polite"></p>
+        <ol id="rank" class="rank"></ol>
+        <button id="altri" class="btn" type="button">Mostra altri 50</button>
+      </div>
+      <aside class="console" id="console" aria-label="Pesi dei gruppi di testate">
+        <button class="console-toggle" type="button" id="apri-fader" aria-expanded="false" aria-controls="console-body"><span id="mix-nome">Consenso</span><span>Regola i pesi</span></button>
+        <div id="console-body" class="console-body">
+          <div class="faders" id="faders"></div>
+          <div class="presets" id="presets" role="group" aria-label="Mix pronti"></div>
+          <p class="note" id="mix-nota"></p>
+          <div class="legend-disc">
+            <svg viewBox="0 0 100 100" aria-hidden="true" id="leg-disc"></svg>
+            <p>Ogni solco è una lista. Più è vicino al bordo, più in alto la testata ha messo il disco.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="v-mappa" class="view" hidden>
+    <div class="head"><h1>Chi ascolta cosa</h1>
+      <p class="lead">A sinistra i dischi sostenuti dalla stampa main, a destra quelli sostenuti dalla ricerca. In alto chi mette d’accordo più testate. Sono i dischi presenti in almeno tre liste.</p></div>
+    <div class="legend" id="map-leg"></div>
+    <div class="plot" id="map"></div>
+    <div id="letture" class="letture"></div>
+  </section>
+
+  <section id="v-italia" class="view" hidden>
+    <div class="head"><h1>Dischi italiani</h1>
+      <p class="lead" id="ita-lead"></p></div>
+    <div class="scroll"><table class="grid" id="ita-tab"></table></div>
+    <button id="ita-altri" class="btn" type="button">Mostra tutti</button>
+  </section>
+
+  <section id="v-fonti" class="view" hidden>
+    <div class="head"><h1>Le testate a confronto</h1>
+      <p class="lead">Più la casella risalta, più due liste si somigliano: conta quali dischi hanno in comune e quanto in alto. Scegli una testata per leggere la sua lista.</p></div>
+    <div class="fonti">
+      <div><div class="legend" id="aff-leg"></div><div class="scroll" id="aff"></div></div>
+      <div class="scheda-fonte" id="fonte"></div>
+    </div>
+  </section>
+
+  <section id="v-arrivo" class="view" hidden>
+    <div class="head"><h1>In arrivo nel 2027</h1>
+      <p class="lead" id="arr-lead"></p></div>
+    <div id="arrivi"></div>
+  </section>
+
+  <section id="v-metodo" class="view prose" hidden>
+    <div class="head"><h1>Metodo</h1></div>
+    <div id="metodo"></div>
+  </section>
+  <noscript><p class="lead">Questa pagina calcola la classifica nel browser e ha bisogno di JavaScript.</p></noscript>
+</main>
+
+<dialog id="scheda" aria-labelledby="s-artista"></dialog>
+<div id="tip" role="status" hidden></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>
