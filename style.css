@@ -44,6 +44,10 @@ h2{font-size:20px;line-height:1.2;font-weight:750;margin:0 0 8px;text-wrap:balan
 .note{margin:0;font-size:14px;color:var(--ink2);max-width:66ch}
 .btn{background:none;border:1px solid var(--line);border-radius:3px;padding:12px 20px;margin-top:20px;min-height:44px}
 
+/* Le colonne agganciate possono essere più alte dello schermo: allora scorrono per conto loro.
+   Arrivate in fondo, la rotella torna a muovere la pagina. */
+.console,.gira-box{max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+
 /* classifica */
 .desk{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:clamp(28px,4vw,64px);align-items:start}
 .tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:8px}
@@ -333,6 +337,7 @@ dialog[open]{animation:in .28s cubic-bezier(.2,.8,.2,1)}
   .legend-disc,#mix-nota{display:none}
   .pl-desk{display:flex;flex-direction:column;align-items:stretch;gap:18px}
   .gira-box{display:contents}
+  .console{max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px)}
   .gira-su{order:-1;position:sticky;top:56px;z-index:5;display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;margin:0 -16px;padding:12px 16px;background:var(--panel);border-block:1px solid var(--line)}
   .ora-testo{margin:0 0 8px;min-height:0}
   .ora-testo b{font-size:17px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
