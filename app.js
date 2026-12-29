@@ -247,13 +247,15 @@ function letture() {
 
 /* ---------- italia ---------- */
 let itaTutti = false;
+// Valore su massimo con la sua barra: 4/26 riempie 23 posti su 26, cosi il primo ha sempre la barra piena.
+const voto = (num, max, quota, colore, titolo) => h('span', { class: 'voto', title: titolo }, h('span', {}, h('b', {}, num), h('small', {}, '/' + max)), h('span', { class: 'asta' }, h('i', { class: colore, style: `width:${(100 * quota).toFixed(1)}%` })));
 function italia() {
   const R = DISCHI.filter(d => d.cnt.ita).sort((a, b) => b.fam.ita - a.fam.ita || a.a.localeCompare(b.a));
   R.forEach((d, i) => (d.rita = i + 1));
-  $('#ita-lead').textContent = `${R.length} dischi italiani da ${LISTE_ITA.length} liste dedicate. È una classifica a parte: qui non contano i fader. I numeri sono le posizioni in ogni lista: più la casella risalta, più il disco è in alto.`;
+  $('#ita-lead').textContent = `${R.length} dischi italiani da ${LISTE_ITA.length} liste dedicate. È una classifica a parte: qui non contano i fader. 4/26 vuol dire quarto in una lista di 26: più la barra è lunga, più il disco è in alto. Casella vuota: non è in quella lista.`;
   $('#ita-tab').replaceChildren(h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'N.'), h('th', { scope: 'col' }, 'Disco'), h('th', { scope: 'col' }, 'Indice'), LISTE_ITA.map(f => h('th', { scope: 'col' }, h('a', { href: f.url, target: '_blank', rel: 'noopener' }, f.name))))),
-    h('tbody', {}, (itaTutti ? R : R.slice(0, 30)).map(d => h('tr', {}, h('td', {}, d.rita), h('td', {}, h('button', { class: 'nm', type: 'button', onclick: () => apri(d.id) }, h('b', {}, d.a), h('span', {}, d.t), generiInLista(d))), h('td', { class: 'sum' }, it1.format(d.fam.ita)),
-      LISTE_ITA.map(f => { const r = d.p[f.id]; if (r == null) return h('td', {}); const o = f.pt(r) / 100; return h('td', {}, h('span', { class: 'cell', style: `background:rgba(var(--heat),${(.06 + .86 * o).toFixed(2)});color:${o > .46 ? 'var(--bg)' : 'var(--ink)'}` }, r)); })))));
+    h('tbody', {}, (itaTutti ? R : R.slice(0, 30)).map(d => h('tr', {}, h('td', {}, d.rita), h('td', {}, h('button', { class: 'nm', type: 'button', onclick: () => apri(d.id) }, h('b', {}, d.a), h('span', {}, d.t), generiInLista(d))), h('td', { class: 'sum' }, voto(it1.format(d.fam.ita), 100, d.fam.ita / 100, 'f-indice', 'Indice: 100 vorrebbe dire primo in tutte le liste')),
+      LISTE_ITA.map(f => { const r = d.p[f.id]; const n = f.items.length; return r == null ? h('td', {}) : h('td', {}, voto(r, n, (n - r + 1) / n, 'f-italia', `${f.name}: ${r}º su ${n}`)); })))));
   $('#ita-altri').hidden = itaTutti;
 }
 $('#ita-altri').addEventListener('click', () => { itaTutti = true; italia(); });

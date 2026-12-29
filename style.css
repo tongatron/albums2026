@@ -118,18 +118,23 @@ h2{font-size:20px;line-height:1.2;font-weight:750;margin:0 0 8px;text-wrap:balan
 
 /* tabelle */
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.grid{border-collapse:collapse;width:100%;min-width:860px}
-.grid th{font-size:13.5px;font-weight:600;text-align:center;vertical-align:bottom;padding:8px 4px;color:var(--ink2);line-height:1.2;width:78px}
+.grid{border-collapse:collapse;width:100%;min-width:1000px}
+.grid th{font-size:13.5px;font-weight:600;text-align:center;vertical-align:bottom;padding:8px 4px;color:var(--ink2);line-height:1.2;width:90px}
 .grid th:nth-child(-n+2),.grid td:nth-child(-n+2){text-align:left}
+.grid th:nth-child(n+3){text-align:left;padding-inline:7px}
 .grid th:first-child{width:40px}.grid th:nth-child(2){width:auto}
-.grid td{border-top:1px solid var(--line);padding:0 2px;height:50px;text-align:center}
+.grid td{border-top:1px solid var(--line);padding:0 7px;height:50px;text-align:center}
 .grid td:first-child{color:var(--ink2);padding-right:8px}
-.grid td .cell{display:flex;align-items:center;justify-content:center;height:34px;border-radius:3px;font-weight:650}
+.voto{display:block;text-align:left;line-height:1.15}
+.voto b{font-size:17px;font-weight:750}
+.voto small{font-size:13.5px;color:var(--ink2);font-weight:400}
+.asta{display:block;width:76px;height:6px;margin-top:5px;background:var(--line2);border-radius:0 3px 3px 0}
+.asta i{display:block;height:100%;border-radius:0 3px 3px 0}
+.f-indice{background:var(--ink)}
 .grid button.nm{background:none;border:0;padding:6px 0;text-align:left;line-height:1.2}
 .grid button.nm:hover b{text-decoration:underline;text-underline-offset:3px}
 .grid button.nm b{font-weight:750}
 .grid button.nm span{color:var(--ink2);display:block;font-size:14.5px}
-.grid td.sum{font-weight:700}
 
 /* fonti */
 .fonti{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:44px;align-items:start}
