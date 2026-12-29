@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
 <link rel="stylesheet" href="style.css">
-<script>try{const t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('tema');if(t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -128,7 +128,15 @@
             <button id="pl-csv" class="quiet" type="button">Scarica CSV</button>
             <button id="pl-svuota" class="quiet" type="button">Svuota</button>
           </div>
-          <p class="note">Per portarla su Spotify o su un altro servizio, usa l’elenco o il CSV con <a href="https://www.tunemymusic.com/transfer/text-file-to-spotify" target="_blank" rel="noopener">TuneMyMusic</a>.</p>
+          <details class="guida-export">
+            <summary>Come portare la playlist su Spotify o su un altro servizio</summary>
+            <ol>
+              <li>Qui premi <strong>Copia elenco</strong> oppure <strong>Scarica CSV</strong>.</li>
+              <li>Apri <a href="https://www.tunemymusic.com/transfer/text-file-to-spotify" target="_blank" rel="noopener">TuneMyMusic</a>. Se hai copiato l’elenco, scegli <strong>Testo libero</strong> (Free text) e incollalo. Se hai scaricato il CSV, scegli <strong>Carica file</strong> (Upload file) e selezionalo.</li>
+              <li>Controlla i brani da trasferire, scegli Spotify o il servizio di destinazione e collega il tuo account.</li>
+              <li>Avvia il trasferimento. Al termine, il riepilogo indica anche gli eventuali brani mancanti.</li>
+            </ol>
+          </details>
         </div>
       </aside>
     </div>

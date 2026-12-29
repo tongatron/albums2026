@@ -114,6 +114,9 @@ function calcola() {
   for (const d of DISCHI) { d.parti = FAM.map((k, i) => d.fam[k] * w[i]); d.ind = d.parti.reduce((a, b) => a + b, 0); }
   return DISCHI.filter(d => d.ind > 0).sort((a, b) => b.ind - a.ind || b.liste - a.liste || a.a.localeCompare(b.a));
 }
+function generiInLista(d) {
+  return d.g?.length ? h('small', { class: 'generi-disco' }, d.g.join(' · ')) : null;
+}
 function riga(d) {
   if (righe.has(d.id)) return righe.get(d.id);
   const r = { n: h('span', { class: 'n' }), b: h('b', {}, d.a), bar: h('span', { class: 'bar' }), val: h('span', { class: 'val' }) };
@@ -121,7 +124,7 @@ function riga(d) {
   r.seg = FAM.map(k => h('span', { class: 'f-' + k }));
   r.bar.append(...r.seg);
   r.li = h('li', {}, h('button', { class: 'row', type: 'button', onclick: () => apri(d.id) },
-    r.n, h('span', { class: 'd' }, disco(d)), h('span', { class: 'who' }, r.b, h('i', {}, d.t)),
+    r.n, h('span', { class: 'd' }, disco(d)), h('span', { class: 'who' }, r.b, h('i', {}, d.t), generiInLista(d)),
     h('span', { class: 'meta' }, r.bar, r.val, ` · ${d.liste} ${d.liste === 1 ? 'lista' : 'liste'}`)));
   righe.set(d.id, r);
   return r;
@@ -249,7 +252,7 @@ function italia() {
   R.forEach((d, i) => (d.rita = i + 1));
   $('#ita-lead').textContent = `${R.length} dischi italiani da ${LISTE_ITA.length} liste dedicate. È una classifica a parte: qui non contano i fader. I numeri sono le posizioni in ogni lista: più la casella risalta, più il disco è in alto.`;
   $('#ita-tab').replaceChildren(h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'N.'), h('th', { scope: 'col' }, 'Disco'), h('th', { scope: 'col' }, 'Indice'), LISTE_ITA.map(f => h('th', { scope: 'col' }, h('a', { href: f.url, target: '_blank', rel: 'noopener' }, f.name))))),
-    h('tbody', {}, (itaTutti ? R : R.slice(0, 30)).map(d => h('tr', {}, h('td', {}, d.rita), h('td', {}, h('button', { class: 'nm', type: 'button', onclick: () => apri(d.id) }, h('b', {}, d.a), h('span', {}, d.t))), h('td', { class: 'sum' }, it1.format(d.fam.ita)),
+    h('tbody', {}, (itaTutti ? R : R.slice(0, 30)).map(d => h('tr', {}, h('td', {}, d.rita), h('td', {}, h('button', { class: 'nm', type: 'button', onclick: () => apri(d.id) }, h('b', {}, d.a), h('span', {}, d.t), generiInLista(d))), h('td', { class: 'sum' }, it1.format(d.fam.ita)),
       LISTE_ITA.map(f => { const r = d.p[f.id]; if (r == null) return h('td', {}); const o = f.pt(r) / 100; return h('td', {}, h('span', { class: 'cell', style: `background:rgba(var(--heat),${(.06 + .86 * o).toFixed(2)});color:${o > .46 ? 'var(--bg)' : 'var(--ink)'}` }, r)); })))));
   $('#ita-altri').hidden = itaTutti;
 }
@@ -336,6 +339,14 @@ const DLG = $('#scheda'), audio = new Audio();
 let aperta = null, premuto = null;
 const fermo = () => { audio.pause(); premuto?.setAttribute('aria-pressed', 'false'); premuto = null; DLG.querySelector('.plate')?.classList.remove('play'); };
 audio.addEventListener('ended', fermo);
+function fattiDisco(d, apple) {
+  const data = d.d || apple?.releaseDate?.slice(0, 10);
+  const generi = d.g?.length ? d.g.join(', ') : apple?.primaryGenreName;
+  return [
+    data && `Uscito ${data.length === 10 ? 'il' : 'nel'} ${dataIt(data)}`,
+    generi && `Genere · ${generi} (${d.g?.length ? 'MusicBrainz' : 'Apple Music'})`
+  ].filter(Boolean).join('. ') || 'Data e genere non disponibili';
+}
 function apri(id) {
   const d = D[id]; if (!d) return;
   fermo(); aperta = id; calcola().forEach((x, i) => (x.rank = i + 1));
@@ -348,7 +359,7 @@ function apri(id) {
     plate,
     h('h2', { class: 'art', id: 's-artista', style: `font-stretch:${d.a.length > 22 ? 80 : 110}%` }, d.a),
     h('p', { class: 'tit' }, d.t),
-    h('p', { class: 'fatti' }, [d.d && `Uscito ${d.d.length === 10 ? 'il ' : 'nel '}${dataIt(d.d)}`, d.g?.length && d.g.join(', ').replace(/^./, c => c.toUpperCase())].filter(Boolean).join('. ') || 'Data e genere non disponibili'),
+    h('p', { class: 'fatti' }, fattiDisco(d)),
     soloIta ? null : h('div', { class: 'fam' }, FAM.map(k => h('div', { style: `--c:var(--${k})` }, h('strong', {}, `${d.cnt[k]}/${quante[k]}`), NOME[k]))),
     ascolta,
     h('div', { class: 'links' }, [['Bandcamp', 'https://bandcamp.com/search?q='], ['Spotify', 'https://open.spotify.com/search/'], ['YouTube', 'https://www.youtube.com/results?search_query='], ['Discogs', 'https://www.discogs.com/search/?q=']].map(([t, u]) => h('a', { href: u + q, target: '_blank', rel: 'noopener' }, t)),
@@ -383,7 +394,7 @@ async function anteprime(d, box, plate) {
     if (aperta !== d.id) return;
     if (!al) return no('Non l’ho trovato su Apple Music. Prova con i link qui sotto.');
     plate.querySelector('.label').style.backgroundImage = `url("${al.artworkUrl100.replace('100x100', '300x300')}")`;
-    if (!d.d) DLG.querySelector('.fatti').textContent = `Uscito il ${dataIt(al.releaseDate.slice(0, 10))}. ${al.primaryGenreName}, secondo Apple Music`;
+    DLG.querySelector('.fatti').textContent = fattiDisco(d, al);
     const tr = (await api(`lookup?id=${al.collectionId}&entity=song&country=IT`)).results.filter(r => r.previewUrl);
     if (aperta !== d.id) return;
     box.replaceChildren(h('h3', {}, 'Ascolta'), ...(tr.length ? [h('ol', { class: 'tracks' }, tr.map((t, i) => h('li', {}, h('button', { type: 'button', class: 'tk', 'aria-pressed': 'false', onclick: e => {
@@ -416,7 +427,7 @@ italia();
 addEventListener('hashchange', vai);
 let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => !$('#v-mappa').hidden && mappa(), 150); });
 $('#tema').addEventListener('click', () => {
-  const r = document.documentElement, buio = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+  const r = document.documentElement, buio = r.dataset.theme === 'dark';
   r.dataset.theme = buio ? 'light' : 'dark';
   try { localStorage.setItem('tema', r.dataset.theme); } catch {}
 });
