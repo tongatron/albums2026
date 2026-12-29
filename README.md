@@ -1,28 +1,10 @@
 # I dischi del 2026
 
-Le liste di fine anno di 39 testate, incrociate in una classifica che si ricalcola spostando quattro fader: main, alternativa, ricerca, stampa italiana. In più una classifica dei soli dischi italiani, da 8 liste dedicate, e le uscite in arrivo.
+Le liste di fine anno di 39 testate, incrociate in una classifica che si ricalcola spostando quattro fader: main, alternativa, ricerca, stampa italiana. In più una classifica dei soli dischi italiani, da 8 liste dedicate.
 
 **Sito:** https://tongatron.org/albums2026/
 
 Pagina statica, senza dipendenze da installare. Copertine e anteprime arrivano da Apple quando si apre la scheda di un disco.
-
-## Aggiungere un'uscita in arrivo
-
-In `data/uscite.json` si copia un blocco e si cambiano i campi:
-
-```json
-{
-  "data": "2027-01-08",
-  "artista": "Hot Chip",
-  "titolo": "A Long Way From Kansas",
-  "etichetta": "Domino",
-  "genere": "indietronica, synthpop",
-  "stato": "confermato",
-  "fonti": ["Drowned in Sound", "Rockambula"]
-}
-```
-
-`data` accetta anche `2027-03` o `2027`. `stato` è `confermato`, `annunciato` o `voce`. La pagina ordina e raggruppa da sola.
 
 ## Aggiungere o correggere una lista
 

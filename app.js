@@ -27,7 +27,7 @@ function s(tag, props = {}, ...kids) {
 }
 function norm(x) { return x.toLowerCase().replaceAll('$', 's').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); }
 
-const [FONTI, DISCHI, USCITE] = await Promise.all(['fonti', 'albums', 'uscite'].map(f => fetch(`data/${f}.json`).then(r => r.json())));
+const [FONTI, DISCHI] = await Promise.all(['fonti', 'albums'].map(f => fetch(`data/${f}.json`).then(r => r.json())));
 const F = Object.fromEntries(FONTI.map(f => [f.id, f]));
 const D = Object.fromEntries(DISCHI.map(d => [d.id, d]));
 const LISTE = FONTI.filter(f => f.family !== 'ita');
@@ -302,17 +302,9 @@ function scegli(id) {
     h('ol', {}, ds.map(d => h('li', {}, h('button', { type: 'button', onclick: () => apri(d.id) }, h('em', {}, f.ranked ? d.p[id] : '·'), h('span', {}, h('b', {}, d.a), ` ${d.t}`), h('em', {}, d.liste === 1 ? 'solo qui' : `${d.liste} liste`))))));
 }
 
-/* ---------- in arrivo ---------- */
+/* ---------- date ---------- */
 const MESI = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
 function dataIt(x) { const [y, mm, g] = x.split('-'); return [g && +g, mm && MESI[mm - 1].toLowerCase(), y].filter(Boolean).join(' '); }
-function arrivo() {
-  const U = [...USCITE.uscite].sort((a, b) => (a.data + '~').localeCompare(b.data + '~') || a.artista.localeCompare(b.artista));
-  $('#arr-lead').replaceChildren(`Una prima selezione di ${U.length} dischi, con date uguali in due calendari: `, ...USCITE.calendari.flatMap((c, i) => [i ? ' e ' : '', h('a', { href: c.url, target: '_blank', rel: 'noopener' }, c.nome)]), `. Controllate il ${dataIt(USCITE.aggiornato)}; possono cambiare.`);
-  const g = new Map();
-  for (const u of U) { const k = u.data.slice(0, 7); g.set(k, [...(g.get(k) || []), u]); }
-  $('#arrivi').replaceChildren(...[...g].map(([k, us]) => h('div', { class: 'mese' }, h('h2', {}, k.length > 4 ? MESI[+k.slice(5) - 1] : 'Data da definire'),
-    h('div', {}, us.map(u => h('div', { class: 'usc' }, h('span', { class: 'g' }, u.data.length === 10 ? +u.data.slice(8) : '–'), h('div', {}, h('b', {}, u.artista), h('br'), h('span', {}, u.titolo || 'Titolo da annunciare')), h('small', {}, [u.genere, u.etichetta, u.stato !== 'confermato' && u.stato].filter(Boolean).join(' · '))))))));
-}
 
 /* ---------- metodo ---------- */
 function metodo() {
@@ -413,7 +405,7 @@ audio.addEventListener('play', PL.pausa);
 $('#mix-playlist').addEventListener('click', () => { location.hash = '#/playlist'; PL.entra(); PL.daMix(); });
 
 /* ---------- navigazione ---------- */
-const VISTE = { classifica, playlist: () => {}, mappa: () => { letture(); mappa(); }, italia, fonti, arrivo, metodo };
+const VISTE = { classifica, playlist: () => {}, mappa: () => { letture(); mappa(); }, italia, fonti, metodo };
 const fatte = new Set();
 function vai() {
   const k = location.hash.slice(2) in VISTE ? location.hash.slice(2) : 'classifica';
