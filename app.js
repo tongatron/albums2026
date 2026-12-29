@@ -1,3 +1,5 @@
+import { creaPlaylist } from './playlist.js';
+
 const $ = s => document.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';
 const FAM = ['main', 'alt', 'ricerca', 'italia'];
@@ -322,6 +324,9 @@ function metodo() {
     p('Alcune liste sono state lette attraverso chi le ha ripubblicate, non sulla pagina originale: la tabella lo dice caso per caso. Di quattro testate si conoscono solo le prime dieci posizioni.'),
     p('Mancano SentireAscoltare, Boomkat e Album of the Year, che non permettono la lettura automatica, e le classifiche di Rumore e Blow Up, uscite su carta. Manca anche la lista italiana di Musicletter, che non si è caricata. I dischi pubblicati a dicembre sono penalizzati, perché molte liste chiudono prima.'),
     p('Date e generi arrivano da MusicBrainz e non ci sono per tutti i dischi. Quando apri una scheda, il browser chiede copertina e anteprime ad Apple.'),
+    H('La playlist'),
+    p('La playlist su misura dà un punteggio a ogni disco di cui conosce un brano. Contano i generi che scegli, quanto un disco piace alle stesse liste che amano i dischi che ti piacciono, e quanto è votato o, se preferisci le scoperte, quanto è in alto in poche liste. Quello che segni con il No resta fuori. I generi sono quelli di MusicBrainz e di Apple Music, più le liste dedicate a un genere: possono sbagliare.'),
+    p('Le selezioni pronte prendono un brano per disco: il primo che Apple Music propone per quel disco, saltando i più corti di 90 secondi. Non è un giudizio su quale sia il migliore: dalla scheda puoi sceglierne altri. La playlist e i gusti restano nel tuo browser; il link condiviso contiene solo il nome e i codici dei brani.'),
     H('Tutte le liste'),
     h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['Lista', 'Gruppo', 'Dischi', 'Lettura'].map(x => h('th', { scope: 'col' }, x)))), h('tbody', {}, [...FAM, 'ita'].flatMap(k => FONTI.filter(f => f.family === k)).map(f => h('tr', {}, h('td', {}, h('a', { href: f.url, target: '_blank', rel: 'noopener' }, f.name)), h('td', {}, NOME[f.family]), h('td', {}, f.items.length), h('td', {}, [f.via ? `tramite ${f.via}` : 'originale', f.note].filter(Boolean).join('. '))))))));
 }
@@ -353,6 +358,15 @@ function apri(id) {
   DLG.scrollTop = 0;
   anteprime(d, ascolta, plate);
 }
+// Pulsante + / ✓ accanto a ogni brano della scheda.
+function piu(t, d) {
+  const segno = s('path', { fill: 'none', stroke: 'currentColor', 'stroke-width': 2 });
+  const b = h('button', { type: 'button', class: 'agg', 'aria-label': `${t.trackName} nella tua playlist` }, s('svg', { viewBox: '0 0 20 20', width: 20, height: 20, 'aria-hidden': 'true' }, segno));
+  const mostra = c => { b.setAttribute('aria-pressed', c); b.title = c ? 'Togli dalla playlist' : 'Aggiungi alla playlist'; segno.setAttribute('d', c ? 'M3.5 10.5 8 15l8.5-10' : 'M10 3.5v13M3.5 10h13'); };
+  b.addEventListener('click', () => { const c = PL.alterna(t, d); if (c === null) b.title = 'La playlist è piena: 100 brani'; else mostra(c); });
+  mostra(PL.ha(t.trackId));
+  return b;
+}
 async function anteprime(d, box, plate) {
   const no = t => box.replaceChildren(h('h3', {}, 'Ascolta'), h('p', { class: 'note' }, t));
   try {
@@ -372,24 +386,30 @@ async function anteprime(d, box, plate) {
     if (!d.d) DLG.querySelector('.fatti').textContent = `Uscito il ${dataIt(al.releaseDate.slice(0, 10))}. ${al.primaryGenreName}, secondo Apple Music`;
     const tr = (await api(`lookup?id=${al.collectionId}&entity=song&country=IT`)).results.filter(r => r.previewUrl);
     if (aperta !== d.id) return;
-    box.replaceChildren(h('h3', {}, 'Ascolta'), ...(tr.length ? [h('ol', { class: 'tracks' }, tr.map((t, i) => h('li', {}, h('button', { type: 'button', 'aria-pressed': 'false', onclick: e => {
+    box.replaceChildren(h('h3', {}, 'Ascolta'), ...(tr.length ? [h('ol', { class: 'tracks' }, tr.map((t, i) => h('li', {}, h('button', { type: 'button', class: 'tk', 'aria-pressed': 'false', onclick: e => {
       const b = e.currentTarget, era = premuto === b; fermo(); if (era) return;
       audio.src = t.previewUrl; audio.play().then(() => { premuto = b; b.setAttribute('aria-pressed', 'true'); plate.classList.add('play'); }).catch(() => no('Il browser ha bloccato l’anteprima. Prova con i link qui sotto.'));
-    } }, h('em', {}, i + 1), h('span', {}, t.trackName), h('em', {}, `${Math.floor(t.trackTimeMillis / 6e4)}:${String(Math.floor(t.trackTimeMillis / 1e3) % 60).padStart(2, '0')}`)))))] : []),
+    } }, h('em', {}, i + 1), h('span', {}, t.trackName), h('em', {}, `${Math.floor(t.trackTimeMillis / 6e4)}:${String(Math.floor(t.trackTimeMillis / 1e3) % 60).padStart(2, '0')}`)), piu(t, d))))] : []),
       h('p', { class: 'note' }, tr.length ? 'Anteprime di 30 secondi fornite da ' : 'Nessuna anteprima disponibile. ', h('a', { href: al.collectionViewUrl, target: '_blank', rel: 'noopener' }, 'Apple Music')));
   } catch { if (aperta === d.id) no('Anteprime non raggiungibili ora. Prova con i link qui sotto.'); }
 }
 DLG.addEventListener('close', () => { fermo(); aperta = null; const t = $('#tip'); t.hidden = true; document.body.append(t); });
 DLG.addEventListener('click', e => { if (e.target === DLG) DLG.close(); });
 
+/* ---------- playlist ---------- */
+const PL = creaPlaylist({ $, h, s, tip, norm, disco, FAM, MIX, TAGLI, DISCHI, D, apri, zittisci: fermo, mixOra: () => stato.mix, nomeMix: () => MIX.find(p => p[1].every((x, j) => x === stato.mix[j]))?.[0] ?? 'personale' });
+audio.addEventListener('play', PL.pausa);
+$('#mix-playlist').addEventListener('click', () => { location.hash = '#/playlist'; PL.entra(); PL.daMix(); });
+
 /* ---------- navigazione ---------- */
-const VISTE = { classifica, mappa: () => { letture(); mappa(); }, italia, fonti, arrivo, metodo };
+const VISTE = { classifica, playlist: () => {}, mappa: () => { letture(); mappa(); }, italia, fonti, arrivo, metodo };
 const fatte = new Set();
 function vai() {
   const k = location.hash.slice(2) in VISTE ? location.hash.slice(2) : 'classifica';
   document.querySelectorAll('.view').forEach(v => (v.hidden = v.id !== 'v-' + k));
   document.querySelectorAll('.top nav a').forEach(a => a.hash === '#/' + k ? (a.setAttribute('aria-current', 'page'), a.scrollIntoView({ block: 'nearest', inline: 'center' })) : a.removeAttribute('aria-current'));
   if (!fatte.has(k)) { fatte.add(k); VISTE[k](); }
+  if (k === 'playlist') PL.entra(); else PL.pausa();
   scrollTo(0, 0);
 }
 italia();

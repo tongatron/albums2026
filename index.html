@@ -22,6 +22,7 @@
   <a class="brand" href="#/classifica">Dischi 2026</a>
   <nav aria-label="Sezioni">
     <a href="#/classifica">Classifica</a>
+    <a href="#/playlist">Playlist<span id="pl-n" class="conto" hidden></span></a>
     <a href="#/mappa">Mappa</a>
     <a href="#/italia">Italia</a>
     <a href="#/fonti">Fonti</a>
@@ -53,6 +54,7 @@
           <div class="faders" id="faders"></div>
           <div class="presets" id="presets" role="group" aria-label="Mix pronti"></div>
           <p class="note" id="mix-nota"></p>
+          <button id="mix-playlist" class="btn" type="button">Crea una playlist da questo mix</button>
           <div class="legend-disc">
             <svg viewBox="0 0 100 100" aria-hidden="true" id="leg-disc"></svg>
             <p>Ogni solco è una lista. Più è vicino al bordo, più in alto la testata ha messo il disco.</p>
@@ -83,6 +85,52 @@
     <div class="fonti">
       <div><div class="legend" id="aff-leg"></div><div class="scroll" id="aff"></div></div>
       <div class="scheda-fonte" id="fonte"></div>
+    </div>
+  </section>
+
+  <section id="v-playlist" class="view" hidden>
+    <div class="head"><h1 id="pl-titolo">La tua playlist</h1>
+      <p class="lead" id="pl-lead">Si fa da sola in base ai tuoi gusti, con un brano per disco. Puoi anche partire da una selezione, o aprire un disco e premere + accanto ai brani che vuoi. Resta salvata in questo browser.</p></div>
+    <div id="pl-cond" class="pl-cond" hidden></div>
+    <section id="pl-guida" class="guida" aria-label="Playlist su misura"></section>
+    <form id="pl-form" class="pl-form">
+      <label for="pl-da">Oppure parti da</label>
+      <select id="pl-da"></select>
+      <div class="cuts" id="pl-quanti" role="group" aria-label="Quanti brani"></div>
+      <button id="pl-crea" class="pieno" type="submit">Aggiungi 20 brani</button>
+    </form>
+    <p id="pl-avviso" class="note" aria-live="polite"></p>
+    <div class="pl-desk">
+      <ol id="pl" class="pl"></ol>
+      <aside class="gira-box" aria-label="Giradischi">
+        <div class="gira-su">
+          <div id="pl-piatto" class="piatto"></div>
+          <div class="gira-ora">
+            <p id="pl-ora" class="ora-testo"></p>
+            <div class="tempo"><div id="pl-tempo"></div></div>
+            <div class="tasti">
+              <button id="pl-prima" type="button" aria-label="Brano precedente"></button>
+              <button id="pl-play" type="button" aria-label="Ascolta"></button>
+              <button id="pl-dopo" type="button" aria-label="Brano successivo"></button>
+            </div>
+          </div>
+        </div>
+        <div id="pl-sotto" class="gira-giu" hidden>
+          <div class="bar" id="pl-barra"></div>
+          <p class="legend" id="pl-gruppi"></p>
+          <p class="note">Un solco per brano, il primo al bordo. Il colore è il gruppo di testate che sostiene di più il disco.</p>
+          <label class="campo" for="pl-nome">Nome</label>
+          <input id="pl-nome" type="text" maxlength="60" autocomplete="off">
+          <div class="azioni">
+            <button id="pl-link" class="pieno" type="button">Copia link</button>
+            <button id="pl-elenco" class="quiet" type="button">Copia elenco</button>
+            <button id="pl-json" class="quiet" type="button">Scarica JSON</button>
+            <button id="pl-csv" class="quiet" type="button">Scarica CSV</button>
+            <button id="pl-svuota" class="quiet" type="button">Svuota</button>
+          </div>
+          <p class="note">Per portarla su Spotify o su un altro servizio, usa l’elenco o il CSV con <a href="https://www.tunemymusic.com/transfer/text-file-to-spotify" target="_blank" rel="noopener">TuneMyMusic</a>.</p>
+        </div>
+      </aside>
     </div>
   </section>
 

@@ -30,6 +30,16 @@ In `data/uscite.json` si copia un blocco e si cambiano i campi:
 2. Si esegue `python3 scripts/build.py`, che unisce le liste in `data/albums.json`.
 3. Se lo stesso disco compare due volte con grafie diverse, si aggiunge un alias in `data/correzioni.json`.
 
+## Playlist
+
+La sezione Playlist fa tre domande sui gusti e sceglie i dischi con un motivo per ognuno (i calcoli sono in `gusti.js`, il percorso in `guida.js`). Gusti e playlist restano nel browser e si esportano in JSON o CSV. In alternativa crea una scaletta dal mix dei fader o da una selezione, con un brano per disco preso da `data/brani.json`. Dopo aver cambiato le liste si aggiorna con:
+
+```bash
+python3 scripts/brani.py
+```
+
+Apple accetta circa 20 ricerche al minuto: partendo da zero servono almeno 20 minuti, poi cerca solo i dischi nuovi. Se si interrompe, riprende da dove era rimasto.
+
 ## Vederla in locale
 
 ```bash
